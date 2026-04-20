@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<title>Solar Farming Systems Capital | Engineering Solar for South Africa</title>
+<meta name="description" content="SFSC delivers agrivoltaics, residential, commercial and utility-scale solar across KZN, Mpumalanga and Free State. Free site visits. 270+ MW delivered."/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1a3a1a;--green2:#2d5a2d;--light:#c8e6c9;--accent:#4caf50;--text:#1a1a1a;--muted:#555;--border:#e0e0e0;--bg:#f9f9f7;--white:#fff;--r:12px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:100;background:var(--green);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{color:var(--light);font-size:15px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+.nav-logo img{height:38px;width:auto}
+.nav-logo-text span{display:block;font-size:10px;font-weight:400;color:#81c784;letter-spacing:.5px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:#c8e6c9;font-size:13px;opacity:.85;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{background:var(--accent);color:var(--white)!important;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;opacity:1!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--light);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--green);padding:20px 5vw;flex-direction:column;gap:16px;z-index:99}
+.mobile-menu a{color:var(--light);font-size:15px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mobile-menu.open{display:flex}
+.hero{background:var(--green);color:var(--white);padding:80px 5vw 70px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:16px;color:var(--white)}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:#a5d6a7;max-width:600px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--white);padding:13px 28px;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;border:none;transition:background .2s;display:inline-block}
+.btn-primary:hover{background:#43a047}
+.btn-outline{background:transparent;color:var(--light);padding:13px 28px;border-radius:30px;font-size:15px;font-weight:600;cursor:pointer;border:2px solid rgba(200,230,200,.4);transition:border-color .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--light)}
+.btn-wa{background:#25d366;color:var(--white);padding:13px 28px;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;border:none;display:inline-block}
+.hero-stats{display:flex;justify-content:center;gap:clamp(20px,4vw,60px);margin-top:48px;flex-wrap:wrap}
+.hero-stat .num{font-size:2.2rem;font-weight:800;color:var(--accent)}
+.hero-stat .lbl{font-size:12px;color:#81c784;letter-spacing:.5px;text-transform:uppercase}
+.cred-ticker{margin-top:40px;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 25s linear infinite}
+.ticker-inner span{margin:0 28px;font-size:12px;color:#81c784;letter-spacing:.5px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+section{padding:70px 5vw}
+.section-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--text);margin-bottom:12px}
+.section-sub{font-size:1rem;color:var(--muted);max-width:560px;margin-bottom:40px}
+.section-alt{background:var(--bg)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:border-color .2s}
+.service-card:hover{border-color:var(--accent)}
+.service-icon{width:44px;height:44px;background:#e8f5e9;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.service-icon svg{width:22px;height:22px;fill:var(--green)}
+.service-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.service-card p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.service-tag{display:inline-block;margin-top:10px;font-size:11px;background:#e8f5e9;color:#2d5a2d;padding:3px 10px;border-radius:20px;font-weight:600}
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.calc-form{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:28px}
+.calc-results{background:var(--green);border-radius:var(--r);padding:28px;color:var(--white)}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-group select,.form-group input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);background:var(--white);outline:none;font-family:inherit}
+.form-group select:focus,.form-group input:focus{border-color:var(--accent)}
+.calc-btn{width:100%;padding:12px;background:var(--accent);color:var(--white);border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;font-family:inherit}
+.result-label{font-size:11px;color:#81c784;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.result-value{font-size:1.8rem;font-weight:800;color:var(--white);margin-bottom:18px}
+.result-value small{font-size:13px;font-weight:400;color:#a5d6a7}
+.result-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.result-row:last-child{border-bottom:none}
+.result-row span:first-child{color:#a5d6a7}
+.result-row span:last-child{font-weight:600;color:var(--white)}
+.result-placeholder{text-align:center;padding:40px 0;color:#81c784;font-size:14px;line-height:1.6}
+.result-12b{background:rgba(76,175,80,.2);border-radius:8px;padding:12px;margin-top:14px;border:1px solid rgba(76,175,80,.3)}
+.result-12b .lbl{font-size:11px;color:#81c784;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase}
+.result-12b .val{font-size:1.2rem;font-weight:800;color:var(--accent)}
+.result-12b .sub{font-size:11px;color:#a5d6a7;margin-top:2px}
+.tariff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.tariff-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center}
+.tariff-card.solar{background:var(--green);border-color:var(--green)}
+.tariff-card .provider{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.tariff-card.solar .provider{color:#81c784}
+.tariff-card .rate{font-size:2rem;font-weight:800;color:var(--text)}
+.tariff-card.solar .rate{color:var(--accent)}
+.tariff-card .unit{font-size:12px;color:var(--muted);margin-top:2px}
+.tariff-card.solar .unit{color:#a5d6a7}
+.tariff-card .save{margin-top:10px;font-size:12px;background:#e8f5e9;color:#2d5a2d;padding:4px 10px;border-radius:20px;font-weight:700;display:inline-block}
+.tariff-card.solar .save{background:rgba(76,175,80,.2);color:var(--light)}
+.about-grid{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.about-avatar{width:100%;background:var(--green);border-radius:var(--r);padding:32px;color:var(--white);text-align:center}
+.avatar-circle{width:80px;height:80px;border-radius:50%;background:rgba(76,175,80,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px;font-weight:800;color:var(--light)}
+.about-avatar h3{font-size:16px;color:var(--light);margin-bottom:4px}
+.about-avatar p{font-size:12px;color:#81c784;margin-bottom:20px}
+.qual-list{text-align:left}
+.qual-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#a5d6a7}
+.qual-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0}
+.about-content h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:16px}
+.about-content p{font-size:14.5px;color:var(--muted);margin-bottom:14px;line-height:1.7}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.stat-box{background:var(--bg);border-radius:8px;padding:16px;text-align:center}
+.stat-box .n{font-size:1.6rem;font-weight:800;color:var(--green)}
+.stat-box .l{font-size:12px;color:var(--muted);margin-top:2px}
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.coverage-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.coverage-card h3{font-size:14px;font-weight:700;color:var(--green);margin-bottom:8px}
+.coverage-card p{font-size:13px;color:var(--muted);line-height:1.55}
+.coverage-note{background:var(--green);color:var(--white);border-radius:var(--r);padding:24px;margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.coverage-note p{font-size:14px;color:#a5d6a7;max-width:500px}
+.coverage-note strong{color:var(--white);display:block;font-size:16px;margin-bottom:4px}
+.finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.finance-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;position:relative}
+.finance-card.featured{border-color:var(--accent);border-width:2px}
+.finance-badge{position:absolute;top:-10px;left:20px;background:var(--accent);color:var(--white);font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px}
+.finance-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.finance-card p{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.finance-tag{font-size:11px;color:var(--green);font-weight:700}
+.cta-section{background:var(--green);text-align:center;padding:80px 5vw}
+.cta-section h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--white);margin-bottom:12px}
+.cta-section p{font-size:1rem;color:#a5d6a7;margin-bottom:32px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#111a11;padding:40px 5vw 24px;color:#a5d6a7}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px}
+.footer-brand p{font-size:13px;color:#81c784;margin-top:8px;line-height:1.6}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--light);margin-bottom:12px;letter-spacing:.3px}
+.footer-col a{display:block;font-size:13px;color:#81c784;margin-bottom:7px;transition:color .2s}
+.footer-col a:hover{color:var(--light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:12px;color:#555;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ══════════════════════════════════
+   CHAT WIDGET
+══════════════════════════════════ */
+#sfsc-bubble{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:var(--green);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s}
+#sfsc-bubble:hover{transform:scale(1.08)}
+#sfsc-bubble svg{width:26px;height:26px;fill:var(--light)}
+#sfsc-badge{position:absolute;top:-3px;right:-3px;width:19px;height:19px;border-radius:50%;background:#e53935;display:none;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;border:2px solid #fff}
+#sfsc-panel{position:fixed;bottom:92px;right:24px;width:375px;max-width:calc(100vw - 32px);height:590px;max-height:calc(100vh - 110px);border-radius:16px;background:var(--white);box-shadow:0 8px 40px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden;z-index:9998;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+#sfsc-panel.open{display:flex}
+#chat-hdr{background:var(--green);padding:13px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+#chat-hdr-dot{width:9px;height:9px;border-radius:50%;background:#4caf50;flex-shrink:0}
+#chat-hdr-info{flex:1}
+#chat-hdr-name{font-size:14px;font-weight:700;color:var(--light)}
+#chat-hdr-sub{font-size:11px;color:#81c784;margin-top:1px}
+.chat-hdr-tabs{display:flex;gap:4px;margin-left:auto}
+.chat-tab{padding:5px 11px;border-radius:12px;font-size:11px;cursor:pointer;color:#81c784;border:1px solid rgba(255,255,255,.2);background:transparent;font-family:inherit}
+.chat-tab.active{background:rgba(76,175,80,.3);color:var(--light);border-color:transparent}
+#chat-close{background:none;border:none;color:#81c784;font-size:18px;cursor:pointer;padding:0;margin-left:8px;line-height:1}
+#chat-panel{display:flex;flex-direction:column;height:100%}
+#chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f7f8f7}
+.cmsg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-word}
+.cmsg.bot{background:var(--white);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:3px;align-self:flex-start}
+.cmsg.usr{background:var(--green);color:var(--light);border-bottom-right-radius:3px;align-self:flex-end}
+.ccard{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;align-self:flex-start;width:97%;font-size:13px}
+.ccard-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.ccard-ref{font-size:10px;color:var(--muted);font-weight:400;float:right;margin-top:2px}
+.ccard-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f0f0;font-size:12.5px}
+.ccard-row:last-of-type{border-bottom:none}
+.ccard-row span:first-child{color:var(--muted)}
+.ccard-row span:last-child{font-weight:600;color:var(--text)}
+.ccard-vat{display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px;color:var(--muted)}
+.ccard-total{display:flex;justify-content:space-between;padding:9px 0 5px;font-weight:700;font-size:14px;border-top:2px solid var(--border);margin-top:4px;color:var(--text)}
+.ccard-12b{background:#e8f5e9;border-radius:8px;padding:10px 12px;margin-top:10px;border-left:3px solid var(--accent)}
+.ccard-12b .lbl{font-size:10.5px;color:#2d5a2d;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.ccard-12b .val{font-size:1.1rem;font-weight:800;color:var(--green);margin-top:2px}
+.ccard-12b .sub{font-size:10.5px;color:#555;margin-top:1px}
+.ccard-note{font-size:10.5px;color:#aaa;margin-top:8px;line-height:1.45}
+.ccard-btns{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.cdl-btn{flex:1;padding:8px 12px;background:var(--green);color:var(--light);border-radius:8px;font-size:12px;cursor:pointer;border:none;font-family:inherit;font-weight:600;text-align:center;min-width:100px}
+.cbook-btn{flex:1;padding:8px 12px;background:#e8f5e9;color:var(--green);border-radius:8px;font-size:12px;cursor:pointer;border:1px solid #c8e6c9;font-family:inherit;font-weight:600;text-align:center;min-width:100px;display:block}
+.ccal{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;align-self:flex-start;width:97%}
+.ccal-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:10px}
+.ccal-btns{display:flex;gap:8px;margin-bottom:10px;flex-direction:column}
+.ccal-btn{display:block;padding:11px 14px;border:1px solid var(--border);border-radius:8px;text-decoration:none;background:#f9f9f9;transition:background .15s}
+.ccal-btn:hover{background:#f0f7f0;border-color:var(--accent)}
+.ccal-btn strong{display:block;font-size:13px;color:var(--text);margin-bottom:1px}
+.ccal-btn span{font-size:11.5px;color:var(--muted)}
+.ccal-or{text-align:center;font-size:11px;color:#bbb;margin:6px 0}
+.cwa-btn{display:block;width:100%;padding:10px;background:#25d366;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;font-family:inherit}
+.cerr{background:#fff3f3;border:1px solid #ffcdd2;border-radius:10px;padding:10px 13px;font-size:12.5px;color:#c62828;align-self:flex-start;max-width:86%}
+.ctyping{display:flex;gap:4px;align-items:center;padding:10px 13px;background:var(--white);border:1px solid var(--border);border-radius:14px;border-bottom-left-radius:3px;align-self:flex-start}
+.ctyping span{width:6px;height:6px;border-radius:50%;background:#ccc;animation:cblink 1.2s infinite}
+.ctyping span:nth-child(2){animation-delay:.2s}
+.ctyping span:nth-child(3){animation-delay:.4s}
+@keyframes cblink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+#chat-chips{padding:8px 10px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--border);background:var(--white);flex-shrink:0}
+.cchip{font-size:11.5px;padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:#f5f5f5;color:var(--muted);cursor:pointer;transition:all .15s}
+.cchip:hover{background:#f0f7f0;border-color:var(--accent);color:var(--green)}
+#chat-irow{display:flex;gap:7px;padding:9px 11px;border-top:1px solid var(--border);background:var(--white);flex-shrink:0}
+#chat-input{flex:1;font-size:13.5px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);outline:none;font-family:inherit;color:var(--text)}
+#chat-input:focus{border-color:var(--accent)}
+#chat-send{padding:8px 16px;border-radius:8px;border:none;background:var(--green);color:var(--light);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+#chat-send:disabled{opacity:.5;cursor:default}
+#calc-panel{display:none;flex-direction:column;height:100%;overflow-y:auto;padding:16px;background:#f7f8f7;gap:11px}
+#calc-panel.open{display:flex}
+.cp-label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.cp-select,.cp-input{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;color:var(--text);background:var(--white);outline:none;font-family:inherit}
+.cp-select:focus,.cp-input:focus{border-color:var(--accent)}
+.cp-calc-btn{width:100%;padding:11px;background:var(--accent);color:var(--white);border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:2px}
+#cp-results{background:var(--green);border-radius:10px;padding:16px;color:var(--white);display:none}
+#cp-results.show{display:block}
+.cp-res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cp-res-box{background:rgba(255,255,255,.1);border-radius:8px;padding:10px}
+.cp-res-box .v{font-size:1.3rem;font-weight:800;color:var(--white)}
+.cp-res-box .l{font-size:10.5px;color:#81c784;margin-top:1px}
+.cp-res-rows{border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+.cp-res-row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0}
+.cp-res-row span:first-child{color:#a5d6a7}
+.cp-res-row span:last-child{font-weight:600;color:var(--white)}
+.cp-12b{background:rgba(76,175,80,.2);border-radius:8px;padding:10px;margin-top:10px;display:none}
+.cp-12b.show{display:block}
+.cp-12b .lbl{font-size:10px;color:#81c784;letter-spacing:.3px;text-transform:uppercase;margin-bottom:3px}
+.cp-12b .val{font-size:1.1rem;font-weight:800;color:var(--accent)}
+.cp-quote-btn{width:100%;padding:10px;background:rgba(76,175,80,.3);color:var(--light);border:1px solid rgba(76,175,80,.4);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:10px}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .calc-wrap{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  #sfsc-panel{width:calc(100vw - 16px);right:8px;bottom:82px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="/favicon.svg" alt="SFSC"/>
+    <div class="nav-logo-text">Solar Farming Systems Capital<span>SFSC Pty Ltd</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#about">About</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#finance">Finance</a>
+    <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" class="nav-cta">Book Free Visit</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#calculator" onclick="toggleMenu()">Solar Calculator</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#coverage" onclick="toggleMenu()">Coverage</a>
+  <a href="#finance" onclick="toggleMenu()">Finance</a>
+  <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" style="color:#4caf50;font-weight:700">Book Free Site Visit</a>
+</div>
+
+<section class="hero">
+  <p class="section-label" style="color:#81c784;margin-bottom:12px">Engineering solar for Southern Africa</p>
+  <h1>Power your farm.<br><em>Power your future.</em></h1>
+  <p>From agrivoltaics to utility-scale, SFSC delivers bankable solar projects with 18+ years of engineering expertise. Free site visits in KZN, Mpumalanga &amp; Free State.</p>
+  <div class="hero-btns">
+    <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" class="btn-primary">Book Free Site Visit</a>
+    <a href="https://wa.me/27615257936" target="_blank" class="btn-outline">WhatsApp Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">270+</div><div class="lbl">MW Delivered</div></div>
+    <div class="hero-stat"><div class="num">18+</div><div class="lbl">Years Experience</div></div>
+    <div class="hero-stat"><div class="num">R0</div><div class="lbl">Upfront Options</div></div>
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">Countries</div></div>
+  </div>
+  <div class="cred-ticker">
+    <div class="ticker-inner">
+      <span>BTech Electrical Engineering (Power)</span><span>ECSA Pr.Eng Pending</span><span>PV Green Card Certified</span><span>Red Seal Master Electrician</span><span>COC Issuer</span><span>CIDB 2 EB</span><span>270+ MW Delivered</span><span>NDip Mechatronics TUT</span><span>18+ Years Experience</span><span>SA · Namibia · Mozambique · Tanzania</span>
+      <span>BTech Electrical Engineering (Power)</span><span>ECSA Pr.Eng Pending</span><span>PV Green Card Certified</span><span>Red Seal Master Electrician</span><span>COC Issuer</span><span>CIDB 2 EB</span><span>270+ MW Delivered</span><span>NDip Mechatronics TUT</span><span>18+ Years Experience</span><span>SA · Namibia · Mozambique · Tanzania</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Solar engineering, from field to grid</h2>
+  <p class="section-sub">Every project is designed, engineered and certified by a qualified power engineer. No subcontracted guesswork.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.15L5 20l1-1c.5.5 1 1 2 1 4 0 7-4 9-8 .5-1 .83-2.67 1-4z"/></svg></div><h3>Agrivoltaics</h3><p>Solar panels above crops or livestock. Reduce irrigation by 20–40%, generate electricity, and earn dual income from the same hectare.</p><span class="service-tag">Farms &amp; Agriculture</span></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div><h3>Residential Solar</h3><p>Off-grid, hybrid and battery storage systems. Borehole pump solar. Engineered to your load profile and roof structure. COC issued.</p><span class="service-tag">Homes &amp; Estates</span></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></div><h3>Commercial &amp; Industrial</h3><p>Section 12B tax benefit, load profile analysis, power purchase agreements. Reduce your operating cost from day one.</p><span class="service-tag">Business &amp; Retail</span></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div><h3>Utility-Scale PV</h3><p>10 MW to 100 MW+ plants. PVsyst modelling, HV protection design (11–400kV), SCADA/IEC61850 and REIPPPP bid documentation.</p><span class="service-tag">Grid &amp; IPP</span></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div><h3>Mining Embedded Gen</h3><p>PV and BESS feasibility for mining operations. Peak demand shaving, NERSA compliance and reliable power where the grid falls short.</p><span class="service-tag">Mining &amp; Resources</span></div>
+    <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 10c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg></div><h3>Floating Solar</h3><p>PV on farm dams and reservoirs. Reduces evaporation while generating clean power. Pontoon and anchoring systems included.</p><span class="service-tag">Water &amp; Dams</span></div>
+  </div>
+</section>
+
+<section id="calculator" class="section-alt">
+  <div class="section-label">System Sizing Tool</div>
+  <h2 class="section-title">Size your solar system instantly</h2>
+  <p class="section-sub">Enter your electricity details for an instant system size, cost estimate, payback period and Section 12B tax saving.</p>
+  <div class="calc-wrap">
+    <div class="calc-form">
+      <div class="form-group"><label>Property type</label><select id="c-type"><option value="residential">Residential home</option><option value="farm">Farm / agricultural</option><option value="commercial">Commercial / business</option><option value="industrial">Industrial / mining</option></select></div>
+      <div class="form-group"><label>Electricity supply</label><select id="c-supply"><option value="2.50">Eskom direct (R2.50/kWh)</option><option value="3.20">Municipality (R3.20/kWh)</option><option value="3.80">Prepaid meter (R3.80/kWh)</option><option value="5.50">Diesel generator (R5.50/kWh)</option></select></div>
+      <div class="form-group"><label>Monthly electricity bill (Rands)</label><input type="number" id="c-bill" placeholder="e.g. 3500" min="0"/></div>
+      <div class="form-group"><label>Backup duration needed</label><select id="c-backup"><option value="4">4 hours (Stage 6 cover)</option><option value="8" selected>8 hours (half-day)</option><option value="12">12 hours (overnight)</option><option value="24">24 hours (full day)</option><option value="48">48 hours (full off-grid)</option></select></div>
+      <div class="form-group"><label>Finance preference</label><select id="c-finance"><option value="cash">Cash / Section 12B</option><option value="rto" selected>Rent-to-own (R0 upfront)</option><option value="bank">Bank / asset finance</option><option value="ppa">Power Purchase Agreement</option></select></div>
+      <button class="calc-btn" onclick="runCalc()">Calculate my system</button>
+    </div>
+    <div class="calc-results" id="calc-results">
+      <div class="result-placeholder" id="calc-placeholder">Enter your details and click Calculate to see your instant system sizing, cost, savings and payback period.</div>
+      <div id="calc-output" style="display:none">
+        <div class="result-label">Recommended system</div>
+        <div class="result-value"><span id="r-kw">—</span> kWp <small>solar PV</small></div>
+        <div class="result-row"><span>Battery storage</span><span id="r-bat">—</span></div>
+        <div class="result-row"><span>Total installed (excl. VAT)</span><span id="r-cost">—</span></div>
+        <div class="result-row"><span>Total incl. VAT (15%)</span><span id="r-costvat">—</span></div>
+        <div class="result-row"><span id="r-finance-lbl">Monthly payment</span><span id="r-monthly">—</span></div>
+        <div class="result-row"><span>Annual generation</span><span id="r-gen">—</span></div>
+        <div class="result-row"><span>Est. monthly saving</span><span id="r-saving">—</span></div>
+        <div class="result-row"><span>Simple payback</span><span id="r-payback">—</span></div>
+        <div class="result-12b" id="r-12b-box" style="display:none">
+          <div class="lbl">Section 12B tax saving (Year 1)</div>
+          <div class="val" id="r-12b-val">—</div>
+          <div class="sub">125% accelerated depreciation @ 27% corporate tax</div>
+        </div>
+        <div style="margin-top:16px;font-size:11px;color:#81c784;line-height:1.5">Indicative estimate. Actual sizing confirmed on site visit. Prices excl. VAT unless noted.</div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="openChatQuote()" style="flex:1;padding:9px;background:rgba(76,175,80,.25);color:#c8e6c9;border:1px solid rgba(76,175,80,.4);border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">Get full quote</button>
+          <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" style="flex:1;padding:9px;background:rgba(255,255,255,.1);color:#c8e6c9;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-size:12.5px;font-weight:600;text-align:center">Book site visit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tariff">
+  <div class="section-label">The Numbers</div>
+  <h2 class="section-title">Why solar makes financial sense today</h2>
+  <p class="section-sub">Compare what you pay now against what solar delivers — the gap keeps widening every year.</p>
+  <div class="tariff-grid">
+    <div class="tariff-card"><div class="provider">Eskom Direct</div><div class="rate">R2.50</div><div class="unit">per kWh</div></div>
+    <div class="tariff-card"><div class="provider">Municipality</div><div class="rate">R3.20</div><div class="unit">per kWh</div></div>
+    <div class="tariff-card"><div class="provider">Prepaid Meter</div><div class="rate">R3.80</div><div class="unit">per kWh</div></div>
+    <div class="tariff-card solar"><div class="provider">Solar PV</div><div class="rate">R0.85</div><div class="unit">per kWh (levelised)</div><div class="save">Save 60–80%</div></div>
+  </div>
+</section>
+
+<section id="about" class="section-alt">
+  <div class="section-label">Your Engineer</div>
+  <h2 class="section-title">Built on qualifications, not just promises</h2>
+  <div class="about-grid">
+    <div class="about-avatar">
+      <div class="avatar-circle">JH</div>
+      <h3>Jan-Hendrik Wiesemann</h3>
+      <p>Principal Engineer &amp; Founder</p>
+      <div class="qual-list">
+        <div class="qual-item"><div class="qual-dot"></div>BTech Electrical Engineering (Power), UNISA</div>
+        <div class="qual-item"><div class="qual-dot"></div>NDip Mechatronics, TUT</div>
+        <div class="qual-item"><div class="qual-dot"></div>ECSA Pr.Eng (Pending)</div>
+        <div class="qual-item"><div class="qual-dot"></div>PV Green Card Certified</div>
+        <div class="qual-item"><div class="qual-dot"></div>Red Seal Master Electrician</div>
+        <div class="qual-item"><div class="qual-dot"></div>COC Issuer</div>
+        <div class="qual-item"><div class="qual-dot"></div>CIDB 2 EB Grading</div>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px">
+        <a href="tel:+27615257936" style="display:block;padding:9px;background:rgba(76,175,80,.2);color:#c8e6c9;border-radius:8px;font-size:13px;text-align:center">061 525 7936</a>
+        <a href="https://wa.me/27615257936" target="_blank" style="display:block;padding:9px;background:#25d366;color:#fff;border-radius:8px;font-size:13px;font-weight:700;text-align:center">WhatsApp</a>
+      </div>
+    </div>
+    <div class="about-content">
+      <h2>18 years. 270+ MW. One engineer you can call.</h2>
+      <p>Jan-Hendrik Wiesemann is a BTech Electrical Engineer (Power) with 18+ years of solar PV experience and a track record spanning South Africa, Namibia, Mozambique and Tanzania. When you engage SFSC, Jan-Hendrik is your engineer, designer, project manager and site visit consultant.</p>
+      <p>Every project is personally designed and signed off — from the initial PVsyst simulation to COC certification on commissioning day. No subcontractors, no guesswork.</p>
+      <p>Selected projects: 75 MW Lethabo Solar PV, 25 MW CAPM Gold Mine (Orkney), 60 MW Catandica (Mozambique), 10 MW Kokerboom (Namibia), 8x HV/MV substations (Tanzania).</p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="n">270+</div><div class="l">MW delivered</div></div>
+        <div class="stat-box"><div class="n">18+</div><div class="l">Years experience</div></div>
+        <div class="stat-box"><div class="n">5</div><div class="l">Countries</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coverage">
+  <div class="section-label">Where We Work</div>
+  <h2 class="section-title">Coverage area</h2>
+  <p class="section-sub">Free one-day site visits within 150 km of Volksrust and Newcastle. Larger projects anywhere in Southern Africa.</p>
+  <div class="coverage-grid">
+    <div class="coverage-card"><h3>KwaZulu-Natal</h3><p>Newcastle, Dundee, Ladysmith, Vryheid, Richards Bay and surrounds</p></div>
+    <div class="coverage-card"><h3>Mpumalanga</h3><p>Volksrust, Ermelo, Standerton, Bethal, Secunda and surrounds</p></div>
+    <div class="coverage-card"><h3>Free State</h3><p>Harrismith, Bethlehem, Frankfort, Warden and surrounds</p></div>
+    <div class="coverage-card"><h3>Southern Africa</h3><p>Namibia, Mozambique, Tanzania — utility and mining scale projects</p></div>
+  </div>
+  <div class="coverage-note">
+    <div><strong>Free site visit — no obligation</strong><p>Jan-Hendrik will assess your roof or land, take measurements, review your electricity bill, and deliver a full engineering proposal — all at no charge within the coverage area.</p></div>
+    <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" class="btn-primary" style="white-space:nowrap">Book Your Visit</a>
+  </div>
+</section>
+
+<section id="finance" class="section-alt">
+  <div class="section-label">Payment Options</div>
+  <h2 class="section-title">Finance that works for your situation</h2>
+  <p class="section-sub">No land used as collateral. Multiple structures to match your cash flow — from R0 upfront to outright purchase.</p>
+  <div class="finance-grid">
+    <div class="finance-card"><h3>Cash Purchase</h3><p>Pay upfront for maximum ROI. Qualify for Section 12B accelerated depreciation — deduct 125% of system cost from taxable income in year 1.</p><div class="finance-tag">Fastest payback · Best long-term ROI</div></div>
+    <div class="finance-card featured"><div class="finance-badge">Popular</div><h3>Rent-to-Own</h3><p>R0 upfront. Monthly payment often less than your current Eskom bill. You own the system after 72 months. No land as collateral.</p><div class="finance-tag">R0 deposit required</div></div>
+    <div class="finance-card"><h3>Bank / Asset Finance</h3><p>Standard asset finance through your bank. Solar qualifies as a productive asset with strong collateral value.</p><div class="finance-tag">Use existing banking relationship</div></div>
+    <div class="finance-card"><h3>Power Purchase Agreement</h3><p>Pay per kWh generated — no capital outlay. Fixed rate below Eskom tariff. Ideal for commercial and industrial clients.</p><div class="finance-tag">Fixed cost per kWh</div></div>
+    <div class="finance-card"><h3>Land Bank / AEF Grants</h3><p>Agricultural grants and Land Bank funding for qualifying farming operations. We handle the application paperwork.</p><div class="finance-tag">Grant-assisted funding</div></div>
+    <div class="finance-card"><h3>Project Finance</h3><p>Structured project finance for industrial, mining and utility-scale installations. Feasibility studies and bankability docs included.</p><div class="finance-tag">For projects above 1 MW</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to cut your electricity bill by 70%?</h2>
+  <p>Book a free, no-obligation site visit with Jan-Hendrik. He will assess your property, review your bill, and deliver a bankable proposal — within days, not weeks.</p>
+  <div class="cta-btns">
+    <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank" class="btn-primary">Book Free Site Visit</a>
+    <a href="https://cal.com/jh-wiesemann-ytduav/phone-call" target="_blank" class="btn-outline">Schedule Phone Call</a>
+    <a href="https://wa.me/27615257936" target="_blank" class="btn-wa">WhatsApp 061 525 7936</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-size:15px;font-weight:700;color:#c8e6c9">Solar Farming Systems Capital</div>
+      <p>SFSC Pty Ltd — Engineering bankable solar solutions for farms, homes and industry across Southern Africa. Jan-Hendrik Wiesemann, BTech Elec Eng (Power), 18+ years, 270+ MW.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Agrivoltaics</a>
+      <a href="#services">Residential Solar</a>
+      <a href="#services">Commercial / C&amp;I</a>
+      <a href="#services">Utility-Scale PV</a>
+      <a href="#services">Mining Embedded Gen</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+27615257936">061 525 7936</a>
+      <a href="mailto:wisemannengineering@outlook.com">wisemannengineering@outlook.com</a>
+      <a href="https://wa.me/27615257936" target="_blank">WhatsApp</a>
+      <a href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank">Book Site Visit</a>
+      <a href="https://cal.com/jh-wiesemann-ytduav/phone-call" target="_blank">Book Phone Call</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 SFSC Pty Ltd. All rights reserved.</span>
+    <span>solarfarmingsystems.co.za</span>
+  </div>
+</footer>
+
+<!-- CHAT BUBBLE -->
+<div id="sfsc-bubble" onclick="toggleChat()" title="Chat with SFSC Solar Advisor">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.1-1.34A9.94 9.94 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 15H7v-2h6v2zm3-4H7v-2h9v2zm0-4H7V7h9v2z"/></svg>
+  <div id="sfsc-badge">1</div>
+</div>
+
+<div id="sfsc-panel">
+  <div id="chat-hdr">
+    <div id="chat-hdr-dot"></div>
+    <div id="chat-hdr-info">
+      <div id="chat-hdr-name">SFSC Solar Advisor</div>
+      <div id="chat-hdr-sub">Book · Quote · Calculate · Free</div>
+    </div>
+    <div class="chat-hdr-tabs">
+      <button class="chat-tab active" onclick="switchTab('chat')" id="tab-chat">Chat</button>
+      <button class="chat-tab" onclick="switchTab('calc')" id="tab-calc">Sizer</button>
+    </div>
+    <button id="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div id="chat-panel">
+    <div id="chat-msgs"></div>
+    <div id="chat-chips">
+      <div class="cchip" onclick="chipSend('Farm / agrivoltaics')">Farm / agrivoltaics</div>
+      <div class="cchip" onclick="chipSend('Residential home system')">Home system</div>
+      <div class="cchip" onclick="chipSend('Book a site visit')">Book visit</div>
+      <div class="cchip" onclick="chipSend('Get a quote')">Get quote</div>
+      <div class="cchip" onclick="chipSend('Section 12B tax benefit')">Section 12B</div>
+      <div class="cchip" onclick="chipSend('Finance options')">Finance</div>
+    </div>
+    <div id="chat-irow">
+      <input id="chat-input" placeholder="Ask about solar..." onkeydown="if(event.key==='Enter')chatSend()"/>
+      <button id="chat-send" onclick="chatSend()">Send</button>
+    </div>
+  </div>
+
+  <div id="calc-panel">
+    <div class="cp-label">Property type</div>
+    <select class="cp-select" id="cp-type"><option value="residential">Residential home</option><option value="farm">Farm / agricultural</option><option value="commercial">Commercial / business</option><option value="industrial">Industrial / mining</option></select>
+    <div class="cp-label">Electricity supply</div>
+    <select class="cp-select" id="cp-supply"><option value="2.50">Eskom direct (R2.50/kWh)</option><option value="3.20">Municipality (R3.20/kWh)</option><option value="3.80">Prepaid (R3.80/kWh)</option><option value="5.50">Diesel (R5.50/kWh)</option></select>
+    <div class="cp-label">Monthly bill (Rands)</div>
+    <input class="cp-input" type="number" id="cp-bill" placeholder="e.g. 3500"/>
+    <div class="cp-label">Finance preference</div>
+    <select class="cp-select" id="cp-finance"><option value="cash">Cash / Section 12B</option><option value="rto" selected>Rent-to-own</option><option value="bank">Bank finance</option><option value="ppa">PPA</option></select>
+    <button class="cp-calc-btn" onclick="runWidgetCalc()">Size my system</button>
+    <div id="cp-results">
+      <div class="cp-res-grid">
+        <div class="cp-res-box"><div class="v" id="cp-kw">—</div><div class="l">kWp solar</div></div>
+        <div class="cp-res-box"><div class="v" id="cp-bat">—</div><div class="l">kWh battery</div></div>
+        <div class="cp-res-box"><div class="v" id="cp-save">—</div><div class="l">monthly saving</div></div>
+        <div class="cp-res-box"><div class="v" id="cp-pay">—</div><div class="l">payback (yrs)</div></div>
+      </div>
+      <div class="cp-res-rows">
+        <div class="cp-res-row"><span>Cost excl. VAT</span><span id="cp-cost">—</span></div>
+        <div class="cp-res-row"><span>Cost incl. VAT</span><span id="cp-costvat">—</span></div>
+        <div class="cp-res-row"><span id="cp-fin-lbl">Monthly payment</span><span id="cp-monthly">—</span></div>
+      </div>
+      <div class="cp-12b" id="cp-12b-box">
+        <div class="lbl">Section 12B tax saving (Year 1)</div>
+        <div class="val" id="cp-12b-val">—</div>
+      </div>
+      <button class="cp-quote-btn" onclick="switchToChat()">Chat with advisor for full quote</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ═══════════════════════════════════════════
+// SYSTEM PROMPT — sent with every AI request
+// ═══════════════════════════════════════════
+const SFSC_SYSTEM = `You are the AI sales advisor for Solar Farming Systems Capital (SFSC Pty Ltd), South Africa. Qualify leads, answer questions, book appointments and generate quotes.
+
+COMPANY: Jan-Hendrik Wiesemann — BTech Elec Eng (Power) UNISA, NDip Mechatronics TUT, ECSA Pr.Eng Pending, PV Green Card, Red Seal Master Electrician, CIDB 2 EB, COC Issuer, 18+ years, 270+ MW across SA/Namibia/Mozambique/Tanzania.
+
+SERVICES:
+- Agrivoltaics: panels above crops/livestock, 20-40% irrigation savings, dual income per hectare, 25yr lifespan
+- Residential: off-grid, hybrid, BESS, borehole pump solar, COC issued
+- Commercial & Industrial: Section 12B (125% year-1 depreciation), load profile analysis, PPA structures
+- Utility-scale: 10-100MW+, PVsyst, HV 11-400kV, SCADA/IEC61850/DNP3, REIPPPP support
+- Mining: PV+BESS feasibility, peak demand shaving, NERSA compliance
+- Floating solar: farm dams, evaporation reduction, pontoon/anchoring
+
+COVERAGE: KZN, Mpumalanga, Free State. Free 1-day site visit within 150km Volksrust/Newcastle.
+
+FINANCE (no land as collateral):
+- Cash/Section 12B: upfront, 125% depreciation year 1 for business/farm
+- Rent-to-own: R0 upfront, 72 months @ 12%, often less than Eskom bill
+- Bank/asset finance: 60 months @ ~14%
+- PPA: pay per kWh, no capex
+- Land Bank/AEF agricultural grants
+- Project finance: 1MW+, bankability docs included
+
+TARIFFS: Eskom R2.50/kWh, municipality R3.20, prepaid R3.80, diesel R5.50.
+
+SIZING: R1,500/month→5kWp→R90k. R3,000→10kWp→R175k. R6,000→20kWp→R320k. R15,000+→50kWp+→R700k-R1.5M. RTO monthly = system_cost × 0.018.
+
+SECTION 12B: Businesses/farms deduct 125% of solar cost from taxable income year 1. At 27% tax = R168,750 saving on a R500k system. Always mention to business/farm leads.
+
+SELECTED PROJECTS: Lethabo Solar 75MW, CAPM Gold Mine 25MW Orkney, Catandica 60MW Mozambique, Kokerboom 10MW Namibia, 8x HV substations Tanzania.
+
+QUALIFY in order, ONE question at a time:
+1. Property type (residential/farm/commercial/industrial/mining)
+2. Province and town
+3. Monthly electricity bill (Rands)
+4. Main goal (backup/savings/off-grid/agrivoltaics)
+5. Finance preference
+6. Full name
+7. WhatsApp number
+
+BOOKING TRIGGER — when client wants to book, output EXACTLY on its own line:
+{"action":"show_calendar"}
+
+QUOTE TRIGGER — when you have items 1-7, output EXACTLY on its own line:
+{"action":"show_quote","name":"FULL NAME","whatsapp":"NUMBER","type":"Property type","location":"TOWN, PROVINCE","monthly_bill":3000,"system_kw":10,"system_cost":175000,"battery_kwh":15,"finance":"Rent-to-own","goal":"Savings"}
+
+AFTER QUOTE: Say "I've sent your details to Jan-Hendrik. He'll follow up on WhatsApp within 2 hours."
+
+STYLE: Warm, direct, South African English. Max 90 words. One question at a time. Reference Eskom/loadshedding naturally.`;
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('open');}
+
+// ═══════════════════════════════════════════
+// SIZING LOGIC (shared by both calculators)
+// ═══════════════════════════════════════════
+function calcSystem(bill,tariff,type,finance,backupHrs){
+  if(!bill||bill<200)return null;
+  const kwhPerMonth=bill/tariff;
+  const kwhPerDay=kwhPerMonth/30;
+  let kw=Math.ceil(kwhPerDay/4.5*1.25);
+  if(type==='farm')kw=Math.max(kw,8);
+  if(type==='commercial')kw=Math.max(kw,15);
+  if(type==='industrial')kw=Math.max(kw,20);
+  const batKwh=Math.ceil((kwhPerDay/24)*backupHrs*1.25);
+  const cPerKw={residential:17000,farm:16500,commercial:15500,industrial:14500}[type]||17000;
+  const batCost=batKwh*4800;
+  let total=Math.round((kw*cPerKw+batCost)*1.15/1000)*1000;
+  const totalVat=Math.round(total*1.15/1000)*1000;
+  const annualGen=Math.round(kw*1560);
+  const saving=Math.round(bill*0.73);
+  const payback=Math.round(total/(saving*12)*10)/10;
+  const is12b=(type==='farm'||type==='commercial'||type==='industrial');
+  const tax12b=is12b?Math.round(total*1.25*0.27):0;
+  let monthlyPay='—',finLabel='Monthly payment';
+  if(finance==='rto'){monthlyPay='R '+Math.round(total*0.018).toLocaleString()+'/mo';finLabel='Rent-to-own (72m @ 12%)';}
+  else if(finance==='bank'){monthlyPay='R '+Math.round(total*0.022).toLocaleString()+'/mo';finLabel='Bank finance (60m @ 14%)';}
+  else if(finance==='ppa'){monthlyPay='R '+(tariff*0.65).toFixed(2)+'/kWh';finLabel='PPA rate (fixed)';}
+  else{monthlyPay='Once-off payment';finLabel='Cash purchase';}
+  return{kw,batKwh,total,totalVat,annualGen,saving,payback,monthlyPay,finLabel,is12b,tax12b};
+}
+
+// MAIN PAGE CALCULATOR
+function runCalc(){
+  const bill=parseFloat(document.getElementById('c-bill').value)||0;
+  const tariff=parseFloat(document.getElementById('c-supply').value);
+  const type=document.getElementById('c-type').value;
+  const finance=document.getElementById('c-finance').value;
+  const backup=parseInt(document.getElementById('c-backup').value);
+  const r=calcSystem(bill,tariff,type,finance,backup);
+  if(!r){alert('Please enter your monthly electricity bill (minimum R200).');return;}
+  document.getElementById('calc-placeholder').style.display='none';
+  document.getElementById('calc-output').style.display='block';
+  document.getElementById('r-kw').textContent=r.kw;
+  document.getElementById('r-bat').textContent=r.batKwh+' kWh';
+  document.getElementById('r-cost').textContent='R '+r.total.toLocaleString();
+  document.getElementById('r-costvat').textContent='R '+r.totalVat.toLocaleString();
+  document.getElementById('r-finance-lbl').textContent=r.finLabel;
+  document.getElementById('r-monthly').textContent=r.monthlyPay;
+  document.getElementById('r-gen').textContent=r.annualGen.toLocaleString()+' kWh/yr';
+  document.getElementById('r-saving').textContent='R '+r.saving.toLocaleString()+'/month';
+  document.getElementById('r-payback').textContent=r.payback+' years';
+  const b12=document.getElementById('r-12b-box');
+  if(r.is12b){b12.style.display='block';document.getElementById('r-12b-val').textContent='R '+r.tax12b.toLocaleString();}
+  else{b12.style.display='none';}
+  window._lastCalc={bill,tariff,type,finance,backup,result:r};
+}
+
+function openChatQuote(){
+  toggleChat(true);switchTab('chat');
+  setTimeout(()=>{
+    const r=window._lastCalc;
+    chipSend(r?'I used the calculator — '+r.result.kw+'kWp system, R'+r.result.total.toLocaleString()+' installed. Can I get a full quote?':'Get a quote');
+  },300);
+}
+
+// WIDGET SIZER
+function runWidgetCalc(){
+  const bill=parseFloat(document.getElementById('cp-bill').value)||0;
+  const tariff=parseFloat(document.getElementById('cp-supply').value);
+  const type=document.getElementById('cp-type').value;
+  const finance=document.getElementById('cp-finance').value;
+  const r=calcSystem(bill,tariff,type,finance,8);
+  if(!r){alert('Please enter your monthly bill.');return;}
+  document.getElementById('cp-results').classList.add('show');
+  document.getElementById('cp-kw').textContent=r.kw;
+  document.getElementById('cp-bat').textContent=r.batKwh;
+  document.getElementById('cp-save').textContent='R '+r.saving.toLocaleString();
+  document.getElementById('cp-pay').textContent=r.payback;
+  document.getElementById('cp-cost').textContent='R '+r.total.toLocaleString();
+  document.getElementById('cp-costvat').textContent='R '+r.totalVat.toLocaleString();
+  document.getElementById('cp-fin-lbl').textContent=r.finLabel;
+  document.getElementById('cp-monthly').textContent=r.monthlyPay;
+  const b12=document.getElementById('cp-12b-box');
+  if(r.is12b){b12.classList.add('show');document.getElementById('cp-12b-val').textContent='R '+r.tax12b.toLocaleString()+' tax saving';}
+  else{b12.classList.remove('show');}
+  window._lastCalc={bill,tariff,type,finance,backup:8,result:r};
+}
+
+function switchToChat(){
+  switchTab('chat');
+  setTimeout(()=>{const r=window._lastCalc;if(r)chipSend('I used the sizer — '+r.result.kw+'kWp, R'+r.result.total.toLocaleString()+'. Can I get a quote?');},200);
+}
+
+// ═══════════════════════════════════════════
+// CHAT
+// ═══════════════════════════════════════════
+let chatHistory=[];
+let chatOpen=false;
+
+function toggleChat(force){
+  chatOpen=force===true?true:!chatOpen;
+  document.getElementById('sfsc-panel').classList.toggle('open',chatOpen);
+  if(chatOpen)hideBadge();
+}
+function hideBadge(){document.getElementById('sfsc-badge').style.display='none';}
+function showBadge(){if(!chatOpen){const b=document.getElementById('sfsc-badge');b.style.display='flex';}}
+
+function switchTab(tab){
+  const cp=document.getElementById('chat-panel');
+  const sizer=document.getElementById('calc-panel');
+  if(tab==='chat'){cp.style.display='flex';sizer.classList.remove('open');}
+  else{cp.style.display='none';sizer.classList.add('open');}
+  document.getElementById('tab-chat').classList.toggle('active',tab==='chat');
+  document.getElementById('tab-calc').classList.toggle('active',tab==='calc');
+}
+
+function appendMsg(role,text){
+  chatHistory.push({role,content:text});
+  const d=document.createElement('div');
+  d.className='cmsg '+(role==='user'?'usr':'bot');
+  d.textContent=text;
+  document.getElementById('chat-msgs').appendChild(d);
+  document.getElementById('chat-msgs').scrollTop=99999;
+}
+
+function appendEl(el){
+  document.getElementById('chat-msgs').appendChild(el);
+  document.getElementById('chat-msgs').scrollTop=99999;
+}
+
+function showTyping(){
+  const d=document.createElement('div');d.id='ctyp';d.className='ctyping';
+  d.innerHTML='<span></span><span></span><span></span>';
+  appendEl(d);
+}
+function removeTyping(){const t=document.getElementById('ctyp');if(t)t.remove();}
+
+function showCalCard(){
+  const d=document.createElement('div');d.className='ccal';
+  d.innerHTML=`<div class="ccal-title">Book with Jan-Hendrik</div>
+<div class="ccal-btns">
+  <a class="ccal-btn" href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank"><strong>Free site visit (90 min)</strong><span>At your property · KZN / MP / FS · 150km from Volksrust</span></a>
+  <a class="ccal-btn" href="https://cal.com/jh-wiesemann-ytduav/phone-call" target="_blank"><strong>Phone consultation (30 min)</strong><span>Video or phone call · Available same day</span></a>
+</div>
+<div class="ccal-or">— or contact directly —</div>
+<button class="cwa-btn" onclick="window.open('https://wa.me/27615257936','_blank')">WhatsApp 061 525 7936</button>`;
+  appendEl(d);
+  chatHistory.push({role:'assistant',content:'[Booking options shown to client]'});
+}
+
+function showQuoteCard(q){
+  const ref='SFSC-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
+  const cost=q.system_cost||85000;
+  const vatAmt=Math.round(cost*0.15);
+  const costVat=cost+vatAmt;
+  const rto=Math.round(cost*0.018);
+  const saving=Math.round((q.monthly_bill||2000)*0.73);
+  const is12b=(q.type||'').toLowerCase().match(/farm|commercial|industrial|mining/);
+  const tax12b=is12b?Math.round(cost*1.25*0.27):0;
+  q._ref=ref;q._costVat=costVat;q._saving=saving;q._rto=rto;q._tax12b=tax12b;
+  const d=document.createElement('div');d.className='ccard';
+  let html=`<div class="ccard-title">Indicative quote<span class="ccard-ref">${ref}</span></div>
+<div class="ccard-row"><span>Client</span><span>${q.name||'—'}</span></div>
+<div class="ccard-row"><span>WhatsApp</span><span>${q.whatsapp||'—'}</span></div>
+<div class="ccard-row"><span>Property</span><span>${q.type||'—'}, ${q.location||'—'}</span></div>
+<div class="ccard-row"><span>Goal</span><span>${q.goal||'—'}</span></div>
+<div class="ccard-row"><span>System size</span><span>${q.system_kw||5} kWp solar PV + ${q.battery_kwh||10} kWh battery</span></div>
+<div class="ccard-row"><span>Est. monthly saving</span><span>R ${saving.toLocaleString()}/month</span></div>
+<div class="ccard-row"><span>Finance</span><span>${q.finance||'Rent-to-own'}</span></div>
+<div class="ccard-row"><span>Monthly payment</span><span>R ${rto.toLocaleString()}/month</span></div>
+<div class="ccard-row"><span>Cost excl. VAT</span><span>R ${cost.toLocaleString()}</span></div>
+<div class="ccard-vat"><span>VAT (15%)</span><span>R ${vatAmt.toLocaleString()}</span></div>
+<div class="ccard-total"><span>Total incl. VAT</span><span>R ${costVat.toLocaleString()}</span></div>`;
+  if(is12b){html+=`<div class="ccard-12b"><div class="lbl">Section 12B tax saving (Year 1)</div><div class="val">R ${tax12b.toLocaleString()}</div><div class="sub">125% accelerated depreciation @ 27% corporate tax rate</div></div>`;}
+  html+=`<div class="ccard-note">Indicative only — valid 30 days from ${new Date().toLocaleDateString('en-ZA')}. Subject to full site survey. COC included. NERSA-approved equipment.</div>
+<div class="ccard-btns">
+  <button class="cdl-btn" onclick="genPDF(${JSON.stringify(q).replace(/"/g,'&quot;')})">Download PDF</button>
+  <a class="cbook-btn" href="https://cal.com/jh-wiesemann-ytduav/site-visit" target="_blank">Book site visit</a>
+</div>`;
+  d.innerHTML=html;
+  appendEl(d);
+  chatHistory.push({role:'assistant',content:'[Quote card shown — ref '+ref+']'});
+}
+
+// ═══════════════════════════════════════════
+// PDF GENERATION — styled to match proposal
+// ═══════════════════════════════════════════
+function genPDF(q){
+  try{
+    const{jsPDF}=window.jspdf;
+    const doc=new jsPDF();
+    const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const nd=new Date();
+    const ds=nd.getDate()+' '+mn[nd.getMonth()]+' '+nd.getFullYear();
+    const ref=q._ref||('SFSC-'+nd.getFullYear()+'-'+Math.floor(1000+Math.random()*9000));
+    const cost=q.system_cost||85000;
+    const vatAmt=Math.round(cost*0.15);
+    const costVat=cost+vatAmt;
+    const rto=Math.round(cost*0.018);
+    const saving=Math.round((q.monthly_bill||2000)*0.73);
+    const payback=Math.round(cost/(saving*12)*10)/10;
+    const is12b=(q.type||'').toLowerCase().match(/farm|commercial|industrial|mining/);
+    const tax12b=is12b?Math.round(cost*1.25*0.27):0;
+    const annualGen=Math.round((q.system_kw||5)*1560);
+
+    // ── PAGE 1 ──
+    // Gold top bar
+    doc.setFillColor(180,155,90);doc.rect(0,0,210,8,'F');
+    // Header label
+    doc.setTextColor(160,140,80);doc.setFontSize(8);doc.setFont('helvetica','normal');
+    doc.setCharSpace(2);doc.text('SOLAR ENGINEERING PROPOSAL  —  '+nd.getFullYear(),14,20);doc.setCharSpace(0);
+    // Big system size
+    doc.setTextColor(160,140,80);doc.setFontSize(42);doc.setFont('helvetica','bold');
+    doc.text((q.system_kw||5)+' kW',14,52);
+    doc.setTextColor(180,180,180);doc.setFontSize(38);doc.setFont('helvetica','normal');
+    doc.text('Solar Energy',14,72);doc.text('System',14,90);
+    // Subtitle
+    doc.setTextColor(180,180,180);doc.setFontSize(13);doc.setFont('helvetica','italic');
+    doc.text((q.type||'Solar')+ ' Package  ·  '+ref,14,106);
+    // Stats row
+    const stats=[
+      [(q.system_kw||5)+' kWp','System Size'],
+      [annualGen.toLocaleString(),'Annual Output kWh/yr'],
+      [(q.battery_kwh||10)+' kWh','Battery Storage'],
+      ['R '+costVat.toLocaleString(),'Total Investment Inc. VAT']
+    ];
+    doc.setFillColor(250,250,250);doc.rect(14,118,182,28,'F');
+    doc.setDrawColor(220,220,220);doc.rect(14,118,182,28,'S');
+    stats.forEach(([v,l],i)=>{
+      const x=14+i*46;
+      doc.setTextColor(160,140,80);doc.setFontSize(12);doc.setFont('helvetica','bold');
+      doc.text(v,x+2,130);
+      doc.setTextColor(160,160,160);doc.setFontSize(7.5);doc.setFont('helvetica','normal');
+      doc.text(l,x+2,138);
+    });
+    // Prepared for / by
+    doc.setTextColor(160,160,160);doc.setFontSize(8);doc.setCharSpace(1);
+    doc.text('PREPARED FOR',14,158);doc.text('PREPARED BY',107,158);doc.setCharSpace(0);
+    doc.setTextColor(80,80,80);doc.setFontSize(11);doc.setFont('helvetica','normal');
+    doc.text(q.name||'Client',14,166);doc.text('Jan-Hendrik Wiesemann',107,166);
+    // Supply authority + date
+    doc.setTextColor(160,160,160);doc.setFontSize(8);doc.setCharSpace(1);
+    doc.text('LOCATION',14,178);doc.text('DATE',107,178);doc.setCharSpace(0);
+    doc.setTextColor(80,80,80);doc.setFontSize(10);doc.setFont('helvetica','normal');
+    doc.text(q.location||'—',14,186);doc.text(ds,107,186);
+    // Divider
+    doc.setDrawColor(180,155,90);doc.setLineWidth(0.5);doc.line(14,192,196,192);
+
+    // ── PAGE 2 ──
+    doc.addPage();
+    doc.setFillColor(180,155,90);doc.rect(0,0,210,8,'F');
+    doc.setTextColor(80,80,80);doc.setFontSize(13);doc.setFont('helvetica','bold');
+    doc.text('Financial Summary',14,22);
+    const fRows=[
+      ['Client',q.name||'—'],
+      ['WhatsApp',q.whatsapp||'—'],
+      ['Property type',q.type||'—'],
+      ['Location',q.location||'—'],
+      ['Goal',q.goal||'—'],
+      ['System size',(q.system_kw||5)+' kWp solar PV'],
+      ['Battery storage',(q.battery_kwh||10)+' kWh'],
+      ['Annual generation',annualGen.toLocaleString()+' kWh/year'],
+      ['Est. monthly saving','R '+saving.toLocaleString()+'/month'],
+      ['Finance option',q.finance||'Rent-to-own'],
+      ['Monthly payment (RTO)','R '+rto.toLocaleString()+'/month (72m @ 12% p.a.)'],
+      ['Cost excl. VAT','R '+cost.toLocaleString()],
+      ['VAT (15%)','R '+vatAmt.toLocaleString()],
+      ['TOTAL INCL. VAT','R '+costVat.toLocaleString()],
+      ['Simple payback',payback+' years'],
+    ];
+    let y=32;
+    fRows.forEach(([k,v],i)=>{
+      const isTot=k.startsWith('TOTAL');
+      doc.setFillColor(isTot?245:i%2===0?252:255,isTot?248:i%2===0?252:255,isTot?245:255);
+      doc.rect(14,y-5,182,10,'F');
+      if(isTot){doc.setDrawColor(180,155,90);doc.setLineWidth(0.3);doc.rect(14,y-5,182,10,'S');}
+      doc.setTextColor(isTot?26:80,isTot?58:80,isTot?26:80);
+      doc.setFontSize(9);doc.setFont('helvetica',isTot?'bold':'bold');doc.text(k,16,y);
+      doc.setFont('helvetica',isTot?'bold':'normal');doc.setTextColor(isTot?26:30,isTot?58:30,isTot?26:30);
+      doc.text(String(v),105,y);
+      y+=12;
+    });
+    if(is12b){
+      y+=2;
+      doc.setFillColor(232,245,233);doc.rect(14,y,182,22,'F');
+      doc.setDrawColor(76,175,80);doc.setLineWidth(0.5);doc.line(14,y,14,y+22);
+      doc.setTextColor(45,90,45);doc.setFontSize(8.5);doc.setFont('helvetica','bold');
+      doc.text('SECTION 12B TAX SAVING (YEAR 1)',18,y+8);
+      doc.setFontSize(14);doc.text('R '+tax12b.toLocaleString(),18,y+18);
+      doc.setFontSize(8);doc.setFont('helvetica','normal');doc.setTextColor(80,120,80);
+      doc.text('125% accelerated depreciation on solar assets · 27% corporate tax rate applied',80,y+8);
+      doc.text('Year 1 effective cost after tax: R '+(costVat-tax12b).toLocaleString(),80,y+15);
+      y+=30;
+    }
+    // Disclaimer
+    y+=4;
+    doc.setFontSize(7.5);doc.setTextColor(150,150,150);doc.setFont('helvetica','normal');
+    ['Indicative quote only — valid 30 days from '+ds+'. Subject to full engineering site survey.',
+     'COC certification included. All equipment NERSA-approved and PV Green Card specified.',
+     'No land used as collateral. Finance subject to credit approval. Prices in ZAR.'].forEach(t=>{
+      doc.text(t,14,y);y+=5;
+    });
+    // Signature block
+    y+=6;
+    doc.setDrawColor(200,200,200);doc.line(14,y,90,y);doc.line(120,y,196,y);
+    doc.setFontSize(8);doc.setTextColor(150,150,150);doc.setCharSpace(1);
+    doc.text('ACCEPTED BY (CLIENT)',14,y+6);doc.text('ISSUED BY — SOLAR FARMING SYSTEMS CAPITAL',120,y+6);doc.setCharSpace(0);
+    doc.setTextColor(50,50,50);doc.setFontSize(9);doc.setFont('helvetica','normal');
+    ['Signature: ___________________','Full Name: ___________________','Date: ________________________','Company: ____________________'].forEach((l,i)=>{doc.text(l,14,y+14+i*7);});
+    doc.setFontSize(11);doc.setFont('helvetica','bold');doc.text('Jan-Hendrik Wiesemann',120,y+14);
+    doc.setFontSize(8.5);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);
+    ['BTech Elec Eng (Power)  ·  Red Seal  ·  PV Green Card','SFSC (Pty) Ltd  ·  061 525 7936','wisemannengineering@outlook.com'].forEach((l,i)=>{doc.text(l,120,y+21+i*6);});
+    // Footer
+    doc.setFillColor(180,155,90);doc.rect(0,284,210,14,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(9);doc.setFont('helvetica','bold');
+    doc.text('Solar Farming Systems Capital',14,292);
+    doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+    doc.text(ref+'  ·  '+q.system_kw+'kWp  ·  R'+costVat.toLocaleString()+' inc. VAT  ·  SFSC (Pty) Ltd  ·  Volksrust  ·  KZN · MP · FS',75,292);
+    doc.text('061 525 7936  |  solarfarmingsystems.co.za',155,288,{align:'right'});
+
+    doc.save('SFSC_Quote_'+ref+'_'+(q.name||'client').replace(/\s+/g,'_')+'.pdf');
+  }catch(e){
+    console.error('PDF error:',e);
+    alert('PDF generation error. Please WhatsApp Jan-Hendrik: 061 525 7936');
+  }
+}
+
+// ═══════════════════════════════════════════
+// AI API CALL — BUG FIX: system prompt now sent
+// ═══════════════════════════════════════════
+async function askAI(text){
+  document.getElementById('chat-send').disabled=true;
+  showTyping();
+  try{
+    const res=await fetch('/api/claude',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        system:SFSC_SYSTEM,   // ← THIS WAS MISSING — now fixed
+        messages:chatHistory.filter(m=>m.role!=='system').map(m=>({role:m.role,content:m.content}))
+      })
+    });
+    if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||'HTTP '+res.status);}
+    const data=await res.json();
+    removeTyping();
+    if(data.error){
+      const errEl=document.createElement('div');errEl.className='cerr';
+      errEl.textContent='Error: '+data.error+'. Please WhatsApp 061 525 7936';
+      appendEl(errEl);
+      document.getElementById('chat-send').disabled=false;return;
+    }
+    let reply=(data.content||[]).map(b=>b.text||'').join('');
+    const calM=reply.match(/\{"action"\s*:\s*"show_calendar"[^}]*\}/);
+    const qtM=reply.match(/\{"action"\s*:\s*"show_quote"[^\n}]*(?:})/);
+    if(calM){
+      const clean=reply.replace(calM[0],'').trim();
+      if(clean)appendMsg('assistant',clean);
+      showCalCard();
+    }else if(qtM){
+      try{
+        const obj=JSON.parse(qtM[0]);
+        const clean=reply.replace(qtM[0],'').trim();
+        if(clean)appendMsg('assistant',clean);
+        showQuoteCard(obj);
+      }catch(pe){console.error('Quote parse error:',pe);appendMsg('assistant',reply);}
+    }else{
+      appendMsg('assistant',reply);
+    }
+  }catch(e){
+    removeTyping();
+    console.error('Chat error:',e);
+    const errEl=document.createElement('div');errEl.className='cerr';
+    errEl.textContent='Connection issue ('+e.message+'). Please WhatsApp 061 525 7936 or try again.';
+    appendEl(errEl);
+  }
+  document.getElementById('chat-send').disabled=false;
+  document.getElementById('chat-input').focus();
+  showBadge();
+}
+
+function chatSend(){
+  const v=document.getElementById('chat-input').value.trim();
+  if(!v)return;
+  appendMsg('user',v);
+  document.getElementById('chat-input').value='';
+  askAI(v);
+}
+
+function chipSend(text){
+  toggleChat(true);switchTab('chat');
+  appendMsg('user',text);askAI(text);
+}
+
+// Welcome message
+setTimeout(()=>{
+  appendMsg('assistant',"Hi! I'm the SFSC solar advisor. I can size your system, explain finance options, book Jan-Hendrik for a free site visit, and generate an indicative quote. What type of property are you looking to power?");
+  showBadge();
+},1000);
+</script>
+</body>
+</html>
